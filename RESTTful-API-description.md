@@ -60,7 +60,11 @@ A really short version of an overview for the RESTful Web API could be:
 
 ---
 
-:pencil2: *Write your description here*
+:pencil2: *The Facial Recognition for Access Control API is a specialized component designed for identity verification and access management using facial recognition technology. This API is used as part of a larger security and access control ecosystem, integrating with physical access systems like electronic door locks and surveillance cameras.
+
+The primary function of this API is to process and match facial images against a stored database to authenticate individuals for access control. It does not manage the entire access control system but focuses on the crucial aspect of identity verification through facial recognition. In a broader architecture, this API would interact with other systems that manage user permissions, access logs, and physical control of access points.
+
+For example, in a smart building setup, this API could be integrated with an overarching building management system. It would provide the facial recognition capabilities required for access, while the building management system handles user permissions, access scheduling, and physical security protocols.*
 
 ---
 
@@ -89,7 +93,14 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Write your text here and draw the diagram*
+:pencil2: *Central to the API, user profiles contain facial data and associated access permissions. They are essential for matching and authenticating users.
+The core processing unit is Facial Recognition Engine that analyzes and matches facial images with stored profiles.
+These are access requests from external systems (like door scanners) to authenticate a user based on their facial image.
+Each user profile has associated permissions defining their access rights, which are checked upon each access request.
+Records of all access attempts, storing details like time, user identity, and outcome (granted/denied).
+Each User Profile is linked to specific Access Permissions.
+Access Requests are evaluated by the Facial Recognition Engine, which references User Profiles.
+All access attempts are recorded in Access Logs, linked to respective User Profiles.*
 
 ---
 
@@ -107,7 +118,19 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: *
+
+Secure Office Entry System (Client Use Case)
+
+It employs the Facial Recognition API at office entry points to authenticate employees. The process begins when an employee approaches the entry point, where their facial image is captured.
+The captured image is sent to the API, which then processes and matches it against stored profiles in the database.
+Based on the match, the API returns a response, either granting or denying access. This is crucial for maintaining security and managing entry in a controlled environment.
+
+Automated Attendance Tracking (Service Use Case)
+
+This service represents a machine-to-machine interaction. It's an automated system that tracks employee attendance using the API.
+When an employee is authenticated at the entry point by the API, the attendance service receives a notification.
+The service then logs the employee's attendance, utilizing the API's access logs and user verification capabilities. This automated process ensures accurate and efficient attendance tracking without manual input.*
 
 
 
@@ -129,7 +152,9 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: *Write your text here*
+:pencil2: *A comparable API is the Microsoft Azure Face API, which offers facial recognition capabilities. The Microsoft Azure Face API is classified as a CRUD (Create, Read, Update, Delete) REST API, similar in functionality but with broader capabilities such as it offers advanced facial recognition features like face detection, verification, and identification, which are essential for diverse applications.
+An example client of the Azure Face API could be a mobile application designed for user authentication using facial recognition where the app utilizes the API to capture and analyze user facial data for authentication purposes. This provides users with a secure and convenient way to access their mobile devices or applications, leveraging the advanced facial recognition technology of Azure Face API.
+*
 
 ---
 
