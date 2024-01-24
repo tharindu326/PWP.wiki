@@ -93,14 +93,15 @@ This section is important because it outlines the concepts that you will later i
 
 ---
 
-:pencil2: *Central to the API, user profiles contain facial data and associated access permissions. They are essential for matching and authenticating users.
+:pencil2: 
+Central to the API, user profiles contain facial data and associated access permissions. They are essential for matching and authenticating users.
 The core processing unit is Facial Recognition Engine that analyzes and matches facial images with stored profiles.
 These are access requests from external systems (like door scanners) to authenticate a user based on their facial image.
 Each user profile has associated permissions defining their access rights, which are checked upon each access request.
 Records of all access attempts, storing details like time, user identity, and outcome (granted/denied).
 Each User Profile is linked to specific Access Permissions.
 Access Requests are evaluated by the Facial Recognition Engine, which references User Profiles.
-All access attempts are recorded in Access Logs, linked to respective User Profiles.*
+All access attempts are recorded in Access Logs, linked to respective User Profiles.
 
 ---
 
@@ -118,7 +119,7 @@ Describe at least one client and one service that could use your Web API. You mu
 
 ---
 
-:pencil2: *
+:pencil2: 
 
 Secure Office Entry System (Client Use Case)
 
@@ -130,7 +131,7 @@ Automated Attendance Tracking (Service Use Case)
 
 This service represents a machine-to-machine interaction. It's an automated system that tracks employee attendance using the API.
 When an employee is authenticated at the entry point by the API, the attendance service receives a notification.
-The service then logs the employee's attendance, utilizing the API's access logs and user verification capabilities. This automated process ensures accurate and efficient attendance tracking without manual input.*
+The service then logs the employee's attendance, utilizing the API's access logs and user verification capabilities. This automated process ensures accurate and efficient attendance tracking without manual input.
 
 
 
@@ -152,18 +153,18 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: *A comparable API is the Microsoft Azure Face API, which offers facial recognition capabilities. The Microsoft Azure Face API is classified as a CRUD (Create, Read, Update, Delete) REST API, similar in functionality but with broader capabilities such as it offers advanced facial recognition features like face detection, verification, and identification, which are essential for diverse applications.
+:pencil2: A comparable API is the Microsoft Azure Face API, which offers facial recognition capabilities. The Microsoft Azure Face API is classified as a CRUD (Create, Read, Update, Delete) REST API, similar in functionality but with broader capabilities such as it offers advanced facial recognition features like face detection, verification, and identification, which are essential for diverse applications.
 An example client of the Azure Face API could be a mobile application designed for user authentication using facial recognition where the app utilizes the API to capture and analyze user facial data for authentication purposes. This provides users with a secure and convenient way to access their mobile devices or applications, leveraging the advanced facial recognition technology of Azure Face API.
-*
 
 ---
 
 
 ## Resources allocation
-|**Task** | **Student**|**Estimated time**|
-|:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
-|||| 
+|             **Task**             |                               **Student**                               | **Estimated time** |
+|:--------------------------------:|:-----------------------------------------------------------------------:|:------------------:|
+|     Research on project idea     | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       1 hour       | 
+| Design and plan the project idea | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       1 hour       | 
+|       Update the overview        | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       20 min       | 
+|   Main concepts and relations    | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       40 min       | 
+|             API uses             | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       30 min       |
+|          Related works           | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       40 min       | 
