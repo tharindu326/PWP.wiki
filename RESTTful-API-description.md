@@ -103,7 +103,7 @@ Each User Profile is linked to specific Access Permissions.
 Access Requests are evaluated by the Facial Recognition Engine, which references User Profiles.
 All access attempts are recorded in Access Logs, linked to respective User Profiles.
 
-![diagram](arch.png)
+![diagram](diagram.png)
 ---
 
 ## API uses
