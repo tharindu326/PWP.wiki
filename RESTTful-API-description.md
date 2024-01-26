@@ -163,9 +163,9 @@ An example client of the Azure Face API could be a mobile application designed f
 ## Resources allocation
 |             **Task**             |                               **Student**                               | **Estimated time** |
 |:--------------------------------:|:-----------------------------------------------------------------------:|:------------------:|
-|     Research on project idea     | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | shafin Salim (shafin.salim@student.oulu.fi)  |       1 hour       | 
-| Design and plan the project idea | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | shafin Salim (shafin.salim@student.oulu.fi) |       1 hour       | 
+|     Research on project idea     | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi), shafin Salim (shafin.salim@student.oulu.fi)  |       1 hour       | 
+| Design and plan the project idea | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi), shafin Salim (shafin.salim@student.oulu.fi) |       1 hour       | 
 |       Update the overview        | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       20 min       | 
 |   Main concepts and relations    | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       40 min       | 
 |             API use cases             | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       30 min       |
-|          Research on related elated works         | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | shafin Salim (shafin.salim@student.oulu.fi) |       40 min       |
+|          Research on related elated works         | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi), shafin Salim (shafin.salim@student.oulu.fi) |       40 min       |
