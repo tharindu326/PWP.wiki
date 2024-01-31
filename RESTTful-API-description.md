@@ -122,18 +122,26 @@ Describe at least one client and one service that could use your Web API. You mu
 
 :pencil2: 
 
-Secure Office Entry System (Client Use Case)
+### Secure Building Entry System (Client Use Case)
 
-It employs the Facial Recognition API at office entry points to authenticate employees. The process begins when an employee approaches the entry point, where their facial image is captured.
-The captured image is sent to the API, which then processes and matches it against stored profiles in the database.
-Based on the match, the API returns a response, either granting or denying access. This is crucial for maintaining security and managing entry in a controlled environment.
+**Functionality:**
+The functionality of the app in case of a Secure Building Entry System on the client side is to harness the physical security of office entry points using facial recognition. The entry system could also be used to mark attendance or allow access to secure systems.
 
-Automated Attendance Tracking (Service Use Case)
+**Web API Usage:**
+* Image Capture and API Interaction: The system captures an image of the face as the employee approaches the entry point. It sends the image to your Facial Recognition API.
+* Processing and Authentication: The API process the image matching with pre-stored facial profiles in its respective database drawing the inferences that the employee is being identified.
+* Access Control Response: Once the API analysis for processing is done, then the response needs to be sent back to the entry system. The indication received in response would signify if the person is an employee/known identity i.e., has been recognized and authorized to enter/ marked attending, or not.
+* Security Enforcement: If API proves that the person is an employee, door opens or marked attending. In case of unknown identity, access is denied. Upon that, security can be alerted so they can remain careful enough to stop any attempts of illegitimate entry.
 
-This service represents a machine-to-machine interaction. It's an automated system that tracks employee attendance using the API.
-When an employee is authenticated at the entry point by the API, the attendance service receives a notification.
-The service then logs the employee's attendance, utilizing the API's access logs and user verification capabilities. This automated process ensures accurate and efficient attendance tracking without manual input.
+**_Automated Attendance Tracking (Service Use Case)_**
 
+**Functionality:**
+This is a back-end service designed to automate the attendance tracking of employees, interfacing directly with the Facial Recognition API.
+
+**Web API Usage:**
+* Receiving Authentication Notifications: Once an employee is authenticated at the office entry point by the API, this service is triggered and notification is forwarded to the attendance service.
+* Attendance Logging: The service, upon receiving the notification, accesses the API's logs or uses its user verification data to confirm the employee's identity and time of entry.
+* Automated Record-Keeping: The attendance tracking system then records this information in the company's attendance database. This process occurs without the need for manual attendance marking, thus streamlining the process and reducing human error.
 
 
 ## Related work
@@ -154,8 +162,55 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 
 
-:pencil2: A comparable API is the Microsoft Azure Face API, which offers facial recognition capabilities. The Microsoft Azure Face API is classified as a CRUD (Create, Read, Update, Delete) REST API, similar in functionality but with broader capabilities such as it offers advanced facial recognition features like face detection, verification, and identification, which are essential for diverse applications.
-An example client of the Azure Face API could be a mobile application designed for user authentication using facial recognition where the app utilizes the API to capture and analyze user facial data for authentication purposes. This provides users with a secure and convenient way to access their mobile devices or applications, leveraging the advanced facial recognition technology of Azure Face API.
+:pencil2: There are several notable facial recognition APIs in the market that offer functionalities comparable to your system. These APIs are widely used across various industries for their robustness, accuracy, and advanced features. Some of these include:
+
+### Microsoft Azure Face API
+
+* _Functionality:_ Microsoft Azure Face API is a cloud-based service that provides a wide range of facial recognition capabilities. It includes functions such as face detection, face recognition, and facial analysis. The API can detect faces in images and videos, and it offers features like finding similar faces, verification, identification, and grouping of faces.
+
+* _Type:_ This API can be classified as a CRUD RESTful API, as it typically follows the principles of Representational State Transfer (REST) in its design. It uses HTTP methods for operations like face detection and recognition.
+
+* _Example Client:_ An example client for this API could be a mobile app used for secure access to a building. When a user's face is captured at the entry point, the app can use the Azure Face API to verify the user's identity and grant access if recognized.
+
+### Amazon Rekognition
+
+* _Functionality:_ Amazon Rekognition is a cloud-based computer vision service that offers a wide range of facial recognition and analysis capabilities. It can detect and recognize faces in images and videos, perform face comparison for identity verification, estimate attributes like age and gender, and even detect facial landmarks and emotions. Additionally, it offers features like object and scene detection.
+
+* _Type:_ Amazon Rekognition can be classified as a pure RESTful API. It follows REST principles for interactions and uses HTTP methods for operations such as face detection, recognition, and analysis.
+
+* _Example Client:_ An example client for Amazon Rekognition could be a security system for a retail store. When a person enters the store, cameras capture their face, and the Rekognition API is used to identify the person (if known) and monitor their actions within the store for security and customer experience purposes.
+
+### Google Cloud Vision API
+
+* _Functionality:_ Google Cloud Vision API is a cloud-based service that offers a wide range of image analysis capabilities, including facial recognition. It can detect faces in images, extract facial features, and analyze facial attributes such as emotion and gender. However, it does not provide facial recognition for identifying individuals for privacy reasons.
+
+* _Type:_ Google Cloud Vision API can be classified as a pure RESTful API. It follows REST principles for interactions and uses HTTP methods for various image analysis operations.
+
+* _Example Client:_ An example client for Google Cloud Vision API could be a social media platform that uses the API to detect and analyze faces in user-uploaded photos, providing users with features like automatic tagging and emotion analysis.
+
+### IBM Watson Visual Recognition
+
+* _Functionality:_ IBM Watson Visual Recognition is a cloud-based service that utilizes deep learning algorithms to analyze images and recognize scenes, objects, text, and other content. While it offers various image analysis capabilities, including face detection, it is known for its broader image recognition capabilities beyond facial recognition.
+
+* _Type:_ IBM Watson Visual Recognition can be classified as a pure RESTful API, as it typically follows REST principles in its design and uses HTTP methods for image analysis operations.
+
+* _Example Client:_ An example client for IBM Watson Visual Recognition could be a mobile app used for visual product search. Users can take a picture of a product, and the app uses the API to recognize the product and provide information or shopping links.
+
+### Kairos Facial Recognition API
+
+* _Functionality:_ Kairos offers a facial recognition API that can detect human faces in photos and images. It provides information on facial features as coordinates on the image. While it offers facial detection and verification capabilities, it also includes features like emotion analysis and digital identity verification.
+
+* _Type:_ Kairos Facial Recognition API is likely a pure RESTful API, as it follows typical REST principles in its design. It uses HTTP methods for various operations, including facial detection and verification.
+
+* _Example Client:_ An example client for Kairos Facial Recognition API could be a mobile app used for identity verification during user registration. The app captures a user's face and uses the API to verify their identity and grant access to the platform.
+
+### OpenCV Facial Recognition
+
+* _Functionality:_ OpenCV (Open Source Computer Vision) is a popular computer vision library known for its wide range of image processing and computer vision capabilities. While it's not a cloud-based service like the others, it provides tools for facial recognition and analysis. OpenCV can detect faces in images and videos, and it includes various facial recognition algorithms and tools.
+
+* _Type:_ OpenCV can be classified as a library for computer vision and image processing. It provides a collection of functions and tools for face detection and recognition, but it's not a traditional API with remote endpoints like the cloud-based services.
+
+* _Example Client:_ An example client for OpenCV could be a research project or a software application developed by computer vision researchers. They can use OpenCV's facial recognition capabilities to experiment with different face detection and recognition algorithms and build custom applications.
 
 ---
 
@@ -167,5 +222,5 @@ An example client of the Azure Face API could be a mobile application designed f
 | Design and plan the project idea | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi), shafin Salim (shafin.salim@student.oulu.fi) |       1.5 hour       | 
 |       Update the overview        | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       30 min       | 
 |   Main concepts and relations    | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       40 min       | 
-|             API use cases             | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)  |       40 min       |
-|          Research on related elated works         | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi), shafin Salim (shafin.salim@student.oulu.fi) |       1 hour       |
+|             API use cases             | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi), shafin Salim (shafin.salim@student.oulu.fi)  |       1.5 hr       |
+|          Research on related works         | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi), shafin Salim (shafin.salim@student.oulu.fi) |       2 hour       |
