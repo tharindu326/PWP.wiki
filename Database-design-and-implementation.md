@@ -88,6 +88,67 @@ For this section you can use a visual tool to generate a diagram. Be sure that t
 
 :pencil2: *Do not forget to include a diagram presenting the relations*
 
+
+UserProfile Model
+
+- Name: UserProfile
+- Description: Represents a user's profile in the system, including their personal details and facial recognition data.
+
+| Name              | Type           | Restrictions               | Description                                         | Characteristics    | Links                                        |
+|-------------------|----------------|----------------------------|-----------------------------------------------------|--------------------|----------------------------------------------|
+| id                | Integer        | None                       | The primary key for the user profile                | Unique, Autoincrement | Primary Key           |
+| name              | String(50)     | Maximum length of 50       | The name of the user                                | None               | None                                         |
+| facial_data       | LargeBinary    | None                       | Binary data for the user's facial recognition       | None               | None                                         |
+| access_permissions| Relationship   | None                       | Links to AccessPermission model                     | None               | Foreign Key to AccessPermission.user_profile_id |
+| access_requests   | Relationship   | None                       | Links to AccessRequest model                        | None               | Foreign Key to AccessRequest.user_profile_id |
+
+AccessPermission Model
+
+- Name: AccessPermission
+- Description: Stores access permission levels assigned to user profiles.
+
+| Name               | Type        | Restrictions               | Description                                       | Characteristics    | Links                                      |
+|--------------------|-------------|----------------------------|---------------------------------------------------|--------------------|--------------------------------------------|
+| id                 | Integer     | None                       | The primary key for the access permission         | Unique, Autoincrement | Primary Key           |
+| user_profile_id    | Integer     | None                       | Foreign key to the UserProfile model              | None               | Foreign Key to UserProfile.id              |
+| permission_level   | String(50)  | Maximum length of 50       | The level of permission granted                   | None               | None                                       |
+
+AccessRequest Model
+
+- Name: AccessRequest
+- Description: Records each access request made by a user, including the outcome and timestamp.
+
+| Name               | Type        | Restrictions                 | Description                                       | Characteristics    | Links                                      |
+|--------------------|-------------|------------------------------|---------------------------------------------------|--------------------|--------------------------------------------|
+| id                 | Integer     | None                         | The primary key for the access request            | Unique, Autoincrement | Primary Key           |
+| user_profile_id    | Integer     | None                         | Foreign key to the UserProfile model              | None               | Foreign Key to UserProfile.id              |
+| timestamp          | DateTime    | None                         | The date and time when the access request was made | Default (current timestamp) | None           |
+| outcome            | String(50)  | Maximum length of 50         | The outcome of the access request                 | None               | None                                       |
+| access_logs        | Relationship | None                        | Links to AccessLog model                          | None               | Foreign Key to AccessLog.access_request_id |
+
+AccessLog Model
+
+- Name: AccessLog
+- Description: Keeps a log of details associated with access requests.
+
+| Name                | Type         | Restrictions               | Description                                       | Characteristics    | Links                                      |
+|---------------------|--------------|----------------------------|---------------------------------------------------|--------------------|--------------------------------------------|
+| id                  | Integer      | None                       | The primary key for the access log                | Unique, Autoincrement | Primary Key           |
+| access_request_id   | Integer      | None                       | Foreign key to the AccessRequest model            | None               | Foreign Key to AccessRequest.id            |
+| details             | String(255)  | Maximum length of 255      | Descriptive details about the access log          | None               | None                                       |
+
+Diagram
+
+For the visual diagram, you can use online tools like dbdesigner.net, Lucidchart, or dbdiagram.io to create an ER (Entity-Relationship) diagram that visualizes the relationships between these models. Remember to:
+
+1. Represent each model as an entity with its attributes.
+2. Use lines to connect entities where foreign keys define relationships.
+3. Indicate primary keys, unique constraints, and foreign key relationships.
+4. Include the attributes' types and any special characteristics (like default values or restrictions).
+
+Once you have created the diagram with the given tools, you'll have a visual representation of your database schema that matches the information provided in your models.
+
+
 ---
 
 ## Database implementation
