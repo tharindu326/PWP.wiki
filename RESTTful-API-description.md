@@ -170,7 +170,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 * _Type:_ This API can be classified as a CRUD RESTful API, as it typically follows the principles of Representational State Transfer (REST) in its design. It uses HTTP methods for operations like face detection and recognition.
 
-* _Example Client:_ An example client for this API could be a mobile app used for secure access to a building. When a user's face is captured at the entry point, the app can use the Azure Face API to verify the user's identity and grant access if recognized.
+* _Example Client:_ The Washington State DOL uses Microsoft Azure Face API for identity verification when individuals apply for a driver's license or ID card. The API helps ensure the accuracy of identification documents and prevents identity fraud.
 
 ### Amazon Rekognition
 
@@ -178,7 +178,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 * _Type:_ Amazon Rekognition can be classified as a pure RESTful API. It follows REST principles for interactions and uses HTTP methods for operations such as face detection, recognition, and analysis.
 
-* _Example Client:_ An example client for Amazon Rekognition could be a security system for a retail store. When a person enters the store, cameras capture their face, and the Rekognition API is used to identify the person (if known) and monitor their actions within the store for security and customer experience purposes.
+* _Example Client:_ The Orlando Police Department uses Amazon Rekognition for facial recognition in surveillance cameras around the city. It aids law enforcement in identifying and tracking suspects in real-time.
 
 ### Google Cloud Vision API
 
@@ -186,7 +186,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 * _Type:_ Google Cloud Vision API can be classified as a pure RESTful API. It follows REST principles for interactions and uses HTTP methods for various image analysis operations.
 
-* _Example Client:_ An example client for Google Cloud Vision API could be a social media platform that uses the API to detect and analyze faces in user-uploaded photos, providing users with features like automatic tagging and emotion analysis.
+* _Example Client:_ Pinterest uses Google Cloud Vision API to enhance user experience. It allows users to search for pins and images using natural language queries and visual recognition, making content discovery more intuitive.
 
 ### IBM Watson Visual Recognition
 
@@ -194,7 +194,7 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 * _Type:_ IBM Watson Visual Recognition can be classified as a pure RESTful API, as it typically follows REST principles in its design and uses HTTP methods for image analysis operations.
 
-* _Example Client:_ An example client for IBM Watson Visual Recognition could be a mobile app used for visual product search. Users can take a picture of a product, and the app uses the API to recognize the product and provide information or shopping links.
+* _Example Client:_ Geico, an insurance company, uses IBM Watson Visual Recognition to automate damage assessment during the claims process. Users can submit photos of vehicle damage, and the API helps assess the extent of damage.
 
 ### Kairos Facial Recognition API
 
@@ -202,15 +202,14 @@ The purpose of this task is to get more familiar with what an API is. This will 
 
 * _Type:_ Kairos Facial Recognition API is likely a pure RESTful API, as it follows typical REST principles in its design. It uses HTTP methods for various operations, including facial detection and verification.
 
-* _Example Client:_ An example client for Kairos Facial Recognition API could be a mobile app used for identity verification during user registration. The app captures a user's face and uses the API to verify their identity and grant access to the platform.
-
+* _Example Client:_ Rosetta Stone, a language learning platform, uses Kairos Facial Recognition API for user verification during language lessons. It ensures that the person learning the language matches the registered user.
 ### OpenCV Facial Recognition
 
 * _Functionality:_ OpenCV (Open Source Computer Vision) is a popular computer vision library known for its wide range of image processing and computer vision capabilities. While it's not a cloud-based service like the others, it provides tools for facial recognition and analysis. OpenCV can detect faces in images and videos, and it includes various facial recognition algorithms and tools.
 
 * _Type:_ OpenCV can be classified as a library for computer vision and image processing. It provides a collection of functions and tools for face detection and recognition, but it's not a traditional API with remote endpoints like the cloud-based services.
 
-* _Example Client:_ An example client for OpenCV could be a research project or a software application developed by computer vision researchers. They can use OpenCV's facial recognition capabilities to experiment with different face detection and recognition algorithms and build custom applications.
+* _Example Client:_ Researchers at the University of Washington have used OpenCV for various computer vision applications, including facial recognition in studies related to healthcare and accessibility for visually impaired individuals.
 
 ---
 
