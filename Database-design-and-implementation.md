@@ -126,18 +126,9 @@ AccessLog Model
 | access_request_id   | Integer      | None                       | Foreign key to the AccessRequest model             | None               | Foreign Key to AccessRequest.id            |
 | details             | String(255)  | Maximum length of 255      | Descriptive details about the access log           | None               | None                                       |
 
+ER Diagram
 
-Diagram
-
-For the visual diagram, you can use online tools like dbdesigner.net, Lucidchart, or dbdiagram.io to create an ER (Entity-Relationship) diagram that visualizes the relationships between these models. Remember to:
-
-1. Represent each model as an entity with its attributes.
-2. Use lines to connect entities where foreign keys define relationships.
-3. Indicate primary keys, unique constraints, and foreign key relationships.
-4. Include the attributes' types and any special characteristics (like default values or restrictions).
-
-Once you have created the diagram with the given tools, you'll have a visual representation of your database schema that matches the information provided in your models.
-
+![ER Diagram](https://github.com/tharindu326/PWP/assets/25040817/eec086a3-7dcd-4757-b4a3-14a0467a9e20)
 
 ---
 
