@@ -104,26 +104,28 @@ AccessPermission Model
 AccessRequest Model
 
 - Name: AccessRequest
-- Description: Records each access request made by a user, including the outcome and timestamp.
+- Description: Records each access request made by a user, including the outcome, timestamp, and associated permissions.
 
-| Name               | Type        | Restrictions                 | Description                                       | Characteristics    | Links                                      |
-|--------------------|-------------|------------------------------|---------------------------------------------------|--------------------|--------------------------------------------|
-| id                 | Integer     | None                         | The primary key for the access request            | Unique, Autoincrement | Primary Key           |
-| user_profile_id    | Integer     | None                         | Foreign key to the UserProfile model              | None               | Foreign Key to UserProfile.id              |
-| timestamp          | DateTime    | None                         | The date and time when the access request was made | Default (current timestamp) | None           |
-| outcome            | String(50)  | Maximum length of 50         | The outcome of the access request                 | None               | None                                       |
-| access_logs        | Relationship | None                        | Links to AccessLog model                          | None               | Foreign Key to AccessLog.access_request_id |
+| Name                 | Type        | Restrictions                 | Description                                          | Characteristics    | Links                                      |
+|----------------------|-------------|------------------------------|------------------------------------------------------|--------------------|--------------------------------------------|
+| id                   | Integer     | None                         | The primary key for the access request               | Unique, Autoincrement | Primary Key           |
+| user_profile_id      | Integer     | None                         | Foreign key to the UserProfile model                 | None               | Foreign Key to UserProfile.id              |
+| timestamp            | DateTime    | None                         | The date and time when the access request was made   | Default (current timestamp) | None           |
+| outcome              | String(50)  | Maximum length of 50         | The outcome of the access request                    | None               | None                                       |
+| associated_permission| String(50)  | Maximum length of 50         | Minimum access level or access groups required       | None               | None                                       |
+| access_logs          | Relationship | None                        | Links to AccessLog model                             | None               | Foreign Key to AccessLog.access_request_id |
 
 AccessLog Model
 
 - Name: AccessLog
 - Description: Keeps a log of details associated with access requests.
 
-| Name                | Type         | Restrictions               | Description                                       | Characteristics    | Links                                      |
-|---------------------|--------------|----------------------------|---------------------------------------------------|--------------------|--------------------------------------------|
-| id                  | Integer      | None                       | The primary key for the access log                | Unique, Autoincrement | Primary Key           |
-| access_request_id   | Integer      | None                       | Foreign key to the AccessRequest model            | None               | Foreign Key to AccessRequest.id            |
-| details             | String(255)  | Maximum length of 255      | Descriptive details about the access log          | None               | None                                       |
+| Name                | Type         | Restrictions               | Description                                        | Characteristics    | Links                                      |
+|---------------------|--------------|----------------------------|----------------------------------------------------|--------------------|--------------------------------------------|
+| id                  | Integer      | None                       | The primary key for the access log                 | Unique, Autoincrement | Primary Key           |
+| access_request_id   | Integer      | None                       | Foreign key to the AccessRequest model             | None               | Foreign Key to AccessRequest.id            |
+| details             | String(255)  | Maximum length of 255      | Descriptive details about the access log           | None               | None                                       |
+
 
 Diagram
 
