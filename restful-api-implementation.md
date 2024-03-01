@@ -54,18 +54,14 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
 
-|  Resource name       | Resource url | Resource description | Supported Methods    | Implemented |
-|:-------------------: |:------------:|:--------------------:|:--------------------:|:-----------:|
-|Resource Name 1       |              |                      |                      |             |
-|Resource Name 2       |              |                      |                      |             |
-
-
 Resource Name | Resource URL | Resource Description | Supported Methods | Implemented
 -- | -- | -- | -- | --
-User Profile | /user/{user_id} | Manage a user's profile, including facial data | GET, POST, PUT, DELETE | Yes
-User Permissions | /user/{user_id}/permissions | Manage permissions for a specific user | GET, POST, DELETE | Yes
-Access Request | /access-request/{user_id} | Log and retrieve access requests for a user | GET, POST | Yes
-Access Log | /access-log/{user_id} | Retrieve access logs for a specific user | GET | Yes
+User Registration | /register | Register a new user with name and facial data | POST | Yes
+User Profile | /user/int:user_id/profile | Retrieve a user's profile including their permissions | GET | Yes
+Access Request Handling | /access-request | Handle an access request based on facial recognition | POST | Yes
+(Hypothetical) User Update | /user/int:user_id/update | Update user details or facial data | PUT | No
+(Hypothetical) User Deletion | /user/int:user_id/delete | Delete a user's profile and associated data | DELETE | No
+(Hypothetical) Access Log Retrieval | /access-log/int:user_id | Retrieve access logs for a specific user | GET | No
 
 ---
 
