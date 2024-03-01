@@ -59,6 +59,14 @@ A list of all resourcess. Each resource should include its URL, a short descript
 |Resource Name 1       |              |                      |                      |             |
 |Resource Name 2       |              |                      |                      |             |
 
+
+Resource Name | Resource URL | Resource Description | Supported Methods | Implemented
+-- | -- | -- | -- | --
+User Profile | /user/{user_id} | Manage a user's profile, including facial data | GET, POST, PUT, DELETE | Yes
+User Permissions | /user/{user_id}/permissions | Manage permissions for a specific user | GET, POST, DELETE | Yes
+Access Request | /access-request/{user_id} | Log and retrieve access requests for a user | GET, POST | Yes
+Access Log | /access-log/{user_id} | Retrieve access logs for a specific user | GET | Yes
+
 ---
 
 ## Basic implementation
