@@ -87,8 +87,6 @@ UserProfile Model
 | id                | Integer        | None                       | The primary key for the user profile                | Unique, Autoincrement | Primary Key           |
 | name              | String(50)     | Maximum length of 50       | The name of the user                                | None               | None                                         |
 | facial_data       | LargeBinary    | None                       | Binary data for the user's facial recognition       | None               | None                                         |
-| access_permissions| Relationship   | None                       | Links to AccessPermission model                     | None               | Foreign Key to AccessPermission.user_profile_id |
-| access_requests   | Relationship   | None                       | Links to AccessRequest model                        | None               | Foreign Key to AccessRequest.user_profile_id |
 
 AccessPermission Model
 
@@ -113,7 +111,6 @@ AccessRequest Model
 | timestamp            | DateTime    | None                         | The date and time when the access request was made   | Default (current timestamp) | None           |
 | outcome              | String(50)  | Maximum length of 50         | The outcome of the access request                    | None               | None                                       |
 | associated_permission| String(50)  | Maximum length of 50         | Minimum access level or access groups required       | None               | None                                       |
-| access_logs          | Relationship | None                        | Links to AccessLog model                             | None               | Foreign Key to AccessLog.access_request_id |
 
 AccessLog Model
 
