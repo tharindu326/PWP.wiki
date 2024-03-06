@@ -59,9 +59,9 @@ Resource Name | Resource URL | Resource Description | Supported Methods | Implem
 User Registration | /register | Register a new user with name and facial data | POST | Yes
 User Profile | /user/int:user_id/profile | Retrieve a user's profile including their permissions | GET | Yes
 Access Request Handling | /access-request | Handle an access request based on facial recognition | POST | Yes
-(Hypothetical) User Update | /user/int:user_id/update | Update user details or facial data | PUT | No
-(Hypothetical) User Deletion | /user/int:user_id/delete | Delete a user's profile and associated data | DELETE | No
-(Hypothetical) Access Log Retrieval | /access-log/int:user_id | Retrieve access logs for a specific user | GET | No
+User Update | /user/int:user_id/update | Update user details or facial data | PUT | No
+User Deletion | /user/int:user_id/delete | Delete a user's profile and associated data | DELETE | No
+Access Log Retrieval | /access-log/int:user_id | Retrieve access logs for a specific user | GET | No
 
 ---
 
