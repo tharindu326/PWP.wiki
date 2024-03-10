@@ -1,7 +1,7 @@
 # Important information for Deadline 3
 
-
-:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 3** *(see course information at [Lovelace](http://lovelace.oulu.fi))*
+:bangbang:&nbsp;&nbsp;**This chapter should be completed by Deadline 3** *(see course information
+at [Lovelace](http://lovelace.oulu.fi))*
 
 ---
 <details>
@@ -52,20 +52,24 @@ A list of all resourcess. Each resource should include its URL, a short descript
 
 ---
 
-:pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented resources if you think they are worth mentioning*
+:pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented
+resources if you think they are worth mentioning*
 
-Resource Name | Resource URL | Resource Description | Supported Methods | Implemented
--- | -- | -- | -- | --
-User Registration | /register | Register a new user with name and facial data | POST | Yes
-User Profile | /user/int:user_id/profile | Retrieve a user's profile including their permissions | GET | Yes
-Access Request Handling | /access-request | Handle an access request based on facial recognition | POST | Yes
-User Update | /user/int:user_id/update | Update user details or facial data | PUT | No
-User Deletion | /user/int:user_id/delete | Delete a user's profile and associated data | DELETE | No
-Access Log Retrieval | /access-log/int:user_id | Retrieve access logs for a specific user | GET | No
+| Resource Name          | Resource URL                              | Resource Description                               | Supported Methods    | Implemented |
+|------------------------|-------------------------------------------|----------------------------------------------------|----------------------|-------------|
+| Register Identity      | `/identities/register`                    | Register a new identity with image and permissions | POST                 | Yes         |
+| Get Identity Profile   | `/identities/<int:user_id>/profile`       | Retrieve a identity's profile information          | GET                  | Yes         |
+| Update Identity        | `/identities/<int:user_id>/update`        | Update identity details, permissions, or images    | PUT                  | Yes         |
+| Handle Access Request  | `/identities/access-request`              | Process an access request with image               | POST                 | Yes         |
+| Get Identities by Name | `/identities/<name:user_name>`            | Retrieve identities by name                        | GET                  | Yes         |
+| Identities Deletion    | `/identities/<int:user_id>/delete`        | Delete a identity's profile and associated data    | DELETE               | No          |
+| Access Log Retrieval   | `/access-log/<int:user_id>`               | Retrieve access logs for a specific identity       | GET                  | No          |
+
 
 ---
 
 ## Basic implementation
+
 <details>
 <summary>
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
@@ -90,8 +94,11 @@ Access Log Retrieval | /access-log/int:user_id | Retrieve access logs for a spec
 </ol>
 <em>Do not forget to include in the <a href="doc/README.md">README.md</a> file which is the path to access to your application remotely.</em>
 
-<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short description of the method, input parameters, output parameters, exceptions (when the application can fail and how to handle such fail). 
-&nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which is the code that you have borrowed from other sources. Always provide a link to the original source. This includes links to the course material.</strong>
+<strong>NOTE: Your code MUST be clearly documented. </strong>For each public method/function you must provide: a short
+description of the method, input parameters, output parameters, exceptions (when the application can fail and how to
+handle such fail). &nbsp;<strong>In addition should be clear which is the code you have implemented yourself and which
+is the code that you have borrowed from other sources. Always provide a link to the original source. This includes links
+to the course material.</strong>
 </bloquote>
 
 </details>
@@ -102,6 +109,7 @@ Access Log Retrieval | /access-log/int:user_id | Retrieve access logs for a spec
 ---
 
 ### RESTful API testing
+
 <details>
 <summary>
 :computer:&nbsp;&nbsp;&nbsp;&nbsp; <strong>TODO: SOFTWARE TO DELIVER IN THIS SECTION</strong>
@@ -128,15 +136,19 @@ Access Log Retrieval | /access-log/int:user_id | Retrieve access logs for a spec
 </ol>
 Do not forget to include in the <a href="doc/README.md">README.md</a> the instructions on how to run your tests. Discuss briefly which were the main errors that you detected thanks to the functional testing.
 
-Remember that you MUST implement a functional testing suite. A detailed description of the input / output in the a REST client plugin.
+Remember that you MUST implement a functional testing suite. A detailed description of the input / output in the a REST
+client plugin.
 
-In this section it is your responsibility that your API handles requests correctly. All of the supported methods for each resource should work. You also need to show that invalid requests are properly handled, and that the response codes are correct in each situation.
+In this section it is your responsibility that your API handles requests correctly. All of the supported methods for
+each resource should work. You also need to show that invalid requests are properly handled, and that the response codes
+are correct in each situation.
 </bloquote>
 
 </details>
 
 ---
-:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on which are the main errors you have solved thanks to the functional tests.*
+:pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on
+which are the main errors you have solved thanks to the functional tests.*
 
 ---
 
@@ -184,7 +196,16 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: **
+
+| API Endpoint                        | Converter       | Property for Converting                                             | Description                                                                                                                                                                                                                                                                                                    | 
+|-------------------------------------|-----------------|---------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/identities/<name:user_name>`      | `NameConverter` | String format without numbers/special characters, capitalized parts | The `NameConverter` is utilized to ensure that name in URLs are properly formatted and free from unwanted characters, enhancing data consistency and user experience. The complexity and reduced flexibility in name formats are trade-offs to consider.                                                       |
+| `/identities/<int:user_id>/profile` | `int`           | Integer values                                                      | By using the `int` converter, this endpoint guarantees that the user ID is always an integer, simplifying error handling and data processing. However, this approach restricts the parameter to integer values, which may not be suitable for all use cases.                                                   |
+| `/identities/<int:user_id>/update`  | `int`           | Integer values                                                      | Like profile endpoint, using the `int` converter, this endpoint guarantees that the user ID is always an integer.                                                                                                                                                                                              |
+| `/identities/register`              | None            | N/A                                                                 | This endpoint doesn't use a converter as it does't involve dynamic URL segments that require specific data formatting or validation. So this involve manual validation steps within the request processing. This is mainly because of it involves images and anyway we have to proces it as request processing |
+| `/identities/access-request`        | None            | N/A                                                                 | Similar to the register endpoint, `access-request` doesn't require converters due to the nature of its data input, which primarily involves form data and file uploads.                                                                                                                                        |
+
 
 ---
 
@@ -201,7 +222,28 @@ Write a short description of your JSON schemas, including key decision making fo
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: **
+
+#### 1. `/identities/register` (POST)
+- **Fields**:
+  - `name`: String, required, must exclude numbers and special characters. Validates user names to maintain consistency.
+  - `image`: File, required, must be of allowed types (`png`, `jpg`, `jpeg`). Ensures that only valid image files are processed for facial recognition.
+  - `permission`: Array of strings, required, must match predefined permission levels. Validates user permissions against a controlled list to enforce security constraints.
+
+#### 2. `/identities/<int:user_id>/profile` (GET)
+- No JSON body but uses URL parameter `user_id` validated as an integer. This simplicity avoids the need for JSON validation but ensures the identifier is numeric.
+
+#### 3. `/identities/<int:user_id>/update` (PUT)
+- No JSON body but uses URL parameter `user_id` validated as an integer.  The function checks for the presence and validity of three key pieces of information: the user's name, their permissions, and an image file. For the name, it validates that the field is a string and does not contain numbers or special characters, formatting it correctly if it passes the check. For permissions, it ensures that the provided list contains valid permission levels as defined in the configuration. For images, it checks that files are provided and that their types are among the allowed formats (png, jpg, jpeg). 
+
+#### 4. `/identities/access-request` (POST)
+- **Fields**:
+  - `image`: File, required, similar validation as in `/identities/register`.
+  - `associated_permission`: String, required, must match predefined permission levels. Validates the context of access requests against allowed permissions to ensure authorization integrity.
+
+#### 5. `/identities/<name:user_name>` (GET)
+- No JSON body; uses URL parameter `user_name` validated through `NameConverter`. The converter ensures that the name is appropriately formatted and free from unsupported characters, aligning with the system's naming conventions.
+
 
 ---
 
@@ -218,7 +260,22 @@ Explain your caching decisions here. Include an explanation for every GET method
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: **
+
+**Caching User Profiles (`get_profile` function):**
+- User profiles are cached to speed up retrieval.
+- Cached data includes user details like name and permissions.
+- Cache entries are manually cleared using `cache.delete()` in the `update_user` function whenever a user's profile is updated, ensuring that subsequent requests pull fresh data.
+
+**Caching User Search Results (`get_users` function):**
+- Search results for users by name are cached to avoid repetitive database queries and related processes for similar searches.
+- The cache key is derived from the full request path, allowing for specific caching of different search queries.
+
+**Caching has not been applied to other endpoints** (such as `register_person`, `handle_access_request`, and `update_user`) because they primarily handle image inputs, which are likely to be unique with each request. This variability renders caching ineffective, as the likelihood of reusing cached data for these operations is minimal.
+
+**Cache Configurations:**
+- Uses `FileSystemCache`, which stores cache data in the filesystem (`cache_data`).
+- By default, cache entries do not expire (`CACHE_DEFAULT_TIMEOUT = 0`), relying on manual cache management to avoid serving outdated information.
 
 ---
 
@@ -235,11 +292,31 @@ Explain your authentication scheme here. Describe the authentication requirement
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: **
+
+The application mainly uses simple, fixed API keys because it's designed also as a microservice and then authentication can be done without the need for session management. So it doesn't use more complex methods like creating tokens each time someone logs in. However, if the system grows (with system Users) or needs more security, we could switch from these fixed keys to creating tokens using JWT. This method gives better control over who gets access and for how long. We could also think about using services like Auth0, which help manage these keys and offer more features, making the whole process easier and safer.
+
+#### Implementation
+
+Every endpoint in the application requires a valid API key provided in the request headers under 'Authorization'. This ensures a consistent layer of security across all API interactions, preventing unauthorized access to any of the application's functionalities.
+
+The `require_api_key` decorator is applied to every route, checking the provided API key against a list of valid keys (`VALID_API_KEYS`) stored in the application's configuration. If the key is missing or invalid, the request is rejected with an appropriate error message and status code.
+
+Also, API key authentication aligns with the stateless nature, ensuring that each request is independently authenticated without the need for session management.
+
+#### API Key Distribution
+
+In the beginning, API keys are directly provided to a select group of users. This could involve secure email communication or another secure method to ensure the keys are not compromised. 
+
+Also, we can set up an online portal for developers and users where they can create an account, log in, and automatically receive an API key. This portal serves as a one-place for API documentation, key management, and support. Through the portal, users can generate new keys, rotate existing keys for security, or deactivate keys if they believe their keys are compromised. Also, implement rate limits based on API key usage, periodic rotation of API keys to minimize the risk of key compromise can be done. 
+
+For more extensive systems, integrating with third-party key management services like Auth0 or AWS IAM can offer advanced features.
+
 
 ---
 
 ## Resources allocation
+
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
 |||| 
