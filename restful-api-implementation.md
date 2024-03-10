@@ -55,15 +55,15 @@ A list of all resourcess. Each resource should include its URL, a short descript
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented
 resources if you think they are worth mentioning*
 
-| Resource Name          | Resource URL                              | Resource Description                               | Supported Methods    | Implemented |
-|------------------------|-------------------------------------------|----------------------------------------------------|----------------------|-------------|
-| Register Identity      | `/identities/register`                    | Register a new identity with image and permissions | POST                 | Yes         |
-| Get Identity Profile   | `/identities/<int:user_id>/profile`       | Retrieve a identity's profile information          | GET                  | Yes         |
-| Update Identity        | `/identities/<int:user_id>/update`        | Update identity details, permissions, or images    | PUT                  | Yes         |
-| Handle Access Request  | `/identities/access-request`              | Process an access request with image               | POST                 | Yes         |
-| Get Identities by Name | `/identities/<name:user_name>`            | Retrieve identities by name                        | GET                  | Yes         |
-| Identities Deletion    | `/identities/<int:user_id>/delete`        | Delete a identity's profile and associated data    | DELETE               | No          |
-| Access Log Retrieval   | `/access-log/<int:user_id>`               | Retrieve access logs for a specific identity       | GET                  | No          |
+| Resource Name          | Resource URL                              | Resource Description                                     | Supported Methods    | Implemented |
+|------------------------|-------------------------------------------|----------------------------------------------------------|----------------------|-------------|
+| Register Identity      | `/identities/register`                    | Register a new identity with image, permissions and name | POST                 | Yes         |
+| Get Identity Profile   | `/identities/<int:user_id>/profile`       | Retrieve a identity's profile information                | GET                  | Yes         |
+| Update Identity        | `/identities/<int:user_id>/update`        | Update identity details, permissions, or images          | PUT                  | Yes         |
+| Handle Access Request  | `/identities/access-request`              | Process an access request with image and permissions     | POST                 | Yes         |
+| Get Identities by Name | `/identities/<name:user_name>`            | Retrieve identities by name                              | GET                  | Yes         |
+| Identities Deletion    | `/identities/<int:user_id>/delete`        | Delete a identity's profile and associated data          | DELETE               | No          |
+| Access Log Retrieval   | `/access-log/<int:user_id>`               | Retrieve access logs for a specific identity             | GET                  | No          |
 
 
 ---
