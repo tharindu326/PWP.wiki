@@ -98,7 +98,7 @@ For all resources you must cover:
 ---
 
 
-:pencil2: <em>Put the link to your API documentation here</em>
+:pencil2: <em>[Access Control API documentation](http://127.0.0.1:8080/apidocs/)</em>
 
 
 ---
