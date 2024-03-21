@@ -150,6 +150,29 @@ are correct in each situation.
 :pencil2: *Most important part of this section is completing the implementation. Write down here a short reflection on
 which are the main errors you have solved thanks to the functional tests.*
 
+* Encountered an `OSError` related to a small paging file size when trying to import `torch`. This issue involves the failure to load a specific DLL file due to insufficient paging file size. The issues were fixed using following resources:
+
+	PyTorch discussion forum post: [WinError 1455: The paging file is too small for this operation to complete](https://discuss.pytorch.org/t/winerror-1455-the-paging-file-is-too-small-for-this-operation-to-complete/131233/2)
+
+	StackOverflow question: [How to efficiently run multiple PyTorch processes/models at once?](https://stackoverflow.com/questions/64837376/how-to-efficiently-run-multiple-pytorch-processes-models-at-once-traceback)
+	Functions were used incorrectly in the application.
+
+* Payload parameters were misinterpreted. For example, `permissions` was used instead of `permission` in the payload of the `http://127.0.0.1:8080/register` endpoint.
+
+* Error handling was not implemented adequately throughout the application. So have to update the APIs with proper error handeling.
+
+* Permission validation was lacking, allowing any permission type, defined or undefined, to proceed without indicating the absence of the specified correct permission. A permission validator was introduced to address this issue.
+
+* When there is a single identity in the system, we cannot use the classifier to train a model. So we have to handle that manually
+
+* Permissions were not validated as a list, leading to issues in permission handling when non-list values passed in payload.
+
+* Input parameters were not validated at the outset of the process in the `identities/register` endpoint. For instance, if an image with an unsupported extension is encountered after partial data updates, an error occurs, but the updates made prior to the error remain in place.
+
+* The `identities/update` API did not manage scenarios where no data was submitted for updates (empty payload). It is designed to update existing data with provided information.
+
+* When the system doesn't locate an existing face embedding file, it automatically regenerates this file without first verifying if there are new faces in the system to generate embeddings for. To address this, a check was implemented to consult the database for the presence of new faces before proceeding with the generation of the embedding file.
+
 ---
 
 ## REST conformance
