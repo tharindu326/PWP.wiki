@@ -333,7 +333,7 @@ In the beginning, API keys are directly provided to a select group of users. Thi
 
 Also, we can set up an online portal for developers and users where they can create an account, log in, and automatically receive an API key. This portal serves as a one-place for API documentation, key management, and support. Through the portal, users can generate new keys, rotate existing keys for security, or deactivate keys if they believe their keys are compromised. Also, implement rate limits based on API key usage, periodic rotation of API keys to minimize the risk of key compromise can be done. 
 
-For more extensive systems, integrating with third-party key management services like Auth0 or AWS IAM can offer advanced features.
+For more extensive systems, integrating with third-party key management services like Auth0 can offer advanced features.
 
 
 ---
