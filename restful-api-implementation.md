@@ -62,7 +62,7 @@ resources if you think they are worth mentioning*
 | Update Identity        | `/identities/<int:user_id>/update`        | Update identity details, permissions, or images          | PUT                  | Yes         |
 | Handle Access Request  | `/identities/access-request`              | Process an access request with image and permissions     | POST                 | Yes         |
 | Get Identities by Name | `/identities/<name:user_name>`            | Retrieve identities by name                              | GET                  | Yes         |
-| Identities Deletion    | `/identities/<int:user_id>/delete`        | Delete a identity's profile and associated data          | DELETE               | No          |
+| Identities Deletion    | `/identities/<int:user_id>/delete`        | Delete a identity's profile and associated data          | DELETE               | Yes          |
 | Access Log Retrieval   | `/access-log/<int:user_id>`               | Retrieve access logs for a specific identity             | GET                  | No          |
 
 
