@@ -190,7 +190,44 @@ Explain briefly how your API meets REST principles. Focus specially in these thr
 
 ---
 
-:pencil2: *Write your text here*
+:pencil2: 
+Our APIs demonstrate adherence to the REST principles, particularly focusing on Addressability, Uniform Interface, and Statelessness. Below are some examples how these principles are embodied in your API with examples:
+
+1. Addressability
+Addressability is the principle that every resource should have a unique URI. It ensures resources can be found and interacted with over the network.
+
+Example:
+
+/identities/register for registering a new identity.
+/identities/<int:user_id>/profile for retrieving the profile of a specific user.
+/identities/<int:user_id>/update for updating user details.
+/identities/<int:user_id>/delete for deleting a user.
+/access-log/<int:user_id> for retrieving access logs for a specific identity.
+Each of these endpoints uniquely addresses a resource or a set of resources, making them accessible via specific URIs.
+
+2. Uniform Interface
+Uniform Interface is about interacting with resources through a standardized interface, typically HTTP methods (GET, POST, PUT, DELETE, etc.).
+
+Example:
+
+POST /identities/register: Creates a new user. The POST method indicates the creation of a resource.
+GET /identities/<int:user_id>/profile: Retrieves a user's profile. The GET method is used for reading resources.
+PUT /identities/<int:user_id>/update: Updates user details. The PUT method indicates an update operation on a resource.
+DELETE /identities/<int:user_id>/delete: Deletes a user. The DELETE method is used for removing resources.
+GET /access-log/<int:user_id>: Retrieves access logs for a user, using GET to read these log resources.
+These examples illustrate how HTTP methods provide a uniform way to interact with the resources, fulfilling different roles like creation, reading, updating, and deletion.
+
+3. Statelessness
+Statelessness is referred as each request from a client to a server must contain all the information the server needs to understand and fulfill the request. The server does not store any session state about the client.
+
+Example:
+Each API request to your endpoints includes all necessary data within the request itself. For example:
+
+When registering a user with POST /identities/register, the request includes all user details (name, permissions, facial image) and authentication information (API key) needed to process the request. The server does not rely on any previous interaction to understand and complete this request.
+For GET /identities/<int:user_id>/profile, the request must include the user ID and the API key for authorization. The server uses only the information provided in the request to retrieve and return the user's profile.
+This approach ensures that the API does not need to maintain any client session state, adhering to the statelessness principle of RESTful design.
+
+By adhering to these REST principles, these APIs ensure they are scalable, flexible, and easy to integrate with, following best practices for web service design.
 
 ---
 
