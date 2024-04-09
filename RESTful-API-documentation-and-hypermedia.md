@@ -121,8 +121,40 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 :pencil2: 
 
+### Mediatype
+
+`Mason` hypermedia format was selected whcih is a JSON-based media type designed to turn REST APIs into hypermedia based APIs, enabling them to include controls (such as links and actions) directly in API responses. The reasons for selecting Mson;
+
+* Mason allows each API response to explain itself. It adds clear meanings to the data returned, so the response not only contains the information but also tells you what it means and what you can do with it.
+* Mason allows for rich error responses, which can include both human and machine-readable information.
+* With Mason, API responses can include controls, such as links and forms, which inform the client of possible interactions with the API.
+
+### API's namespace and link relations
+
+The custom link relations in the API are there because they match the specific tasks that this API needs to perform, which the more standard IANA link relation types don't fully address. They're like special commands that help users navigate and interact with the API's unique features, particularly for managing user identities and their access rights.
 
 
+| Namespace       | Link Relations  | Description (why link relation)                                                |
+|-----------------|-----------------|--------------------------------------------------------------------------------|
+| Permissions     | permissions     | Represents the list or collection of all permissions.                          |
+|                 | permission-by   | Points to the permission applicable to a specific identity.                    |
+| Identities      | edit            | Allows editing details of a specific identity.                                 |
+|                 | delete          | Permits the deletion of a specific identity.                                   |
+|                 | get-by-id       | Retrieves the details of an identity using its unique ID.                      |
+|                 | get-by-name     | Fetches an identity's details using its name.                                  |
+|                 | register        | Endpoint to register a new identity.                                           |
+|                 | access-requests | Indicates the access requests initiated by or related to the identity.         |
+| Access-logs     | get             | Used to retrieve all access logs.                                              |
+|                 | log-by          | Refers to access logs that originated from a particular identity.              |
+|                 | by-access       | Relates to the identity that has been logged by a particular access log entry. |
+| Access-requests | request-access  | Submits a new access request for an identity.                                  |
+|                 | get             | Retrieves all access requests or details about a specific access request.      |
+|                 | access-by       | Denotes the identity associated with a specific access request.                |
+
+
+### Connectedness
+
+Connectedness in this API is achieved by using hypermedia controls in the responses, which enable clients to navigate the API dynamically. Each response contains the relevant links and actions that a client can perform next, depending on the current state and context. This makes the API discoverable and navigable, adhering to HATEOAS principles.
 
 ---
 
