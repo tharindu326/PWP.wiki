@@ -62,7 +62,9 @@ Include a state diagram of your application, with all the application states. Ea
 
 ---
 
-:pencil2: *Draw here your state machine diagram*
+:pencil2:
+
+![stateDiagram](stateDiagram.png)
 
 ---
 
@@ -117,7 +119,9 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 
 ---
 
-:pencil2: <em>Write your text here </em>
+:pencil2: 
+
+
 
 
 ---
