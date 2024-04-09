@@ -63,7 +63,7 @@ resources if you think they are worth mentioning*
 | Handle Access Request  | `/identities/access-request`              | Process an access request with image and permissions     | POST                 | Yes         |
 | Get Identities by Name | `/identities/<name:user_name>`            | Retrieve identities by name                              | GET                  | Yes         |
 | Identities Deletion    | `/identities/<int:user_id>/delete`        | Delete a identity's profile and associated data          | DELETE               | Yes          |
-| Access Log Retrieval   | `/access-log/<int:user_id>`               | Retrieve access logs for a specific identity             | GET                  | Yes          |
+| Access Log Retrieval   | `/identities/<int:user_id>/access-logs`   | Retrieve access logs for a specific identity             | GET                  | Yes          |
 
 
 ---
