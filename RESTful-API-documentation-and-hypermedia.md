@@ -134,7 +134,7 @@ Declare your chosen mediatype, and provide your reasoning for choosing that medi
 The custom link relations in the API are there because they match the specific tasks that this API needs to perform, which the more standard IANA link relation types don't fully address. They're like special commands that help users navigate and interact with the API's unique features, particularly for managing user identities and their access rights.
 
 
-| Namespace       | Link Relations  | Description (why link relation)                                                |
+| Resource        | Link Relations  | Description (why link relation)                                                |
 |-----------------|-----------------|--------------------------------------------------------------------------------|
 | Permissions     | permissions     | Represents the list or collection of all permissions.                          |
 |                 | permission-by   | Points to the permission applicable to a specific identity.                    |
