@@ -55,15 +55,23 @@ A list of all resourcess. Each resource should include its URL, a short descript
 :pencil2: *List your resources here. You can use the table below for listing resources. You can also list unimplemented
 resources if you think they are worth mentioning*
 
-| Resource Name          | Resource URL                              | Resource Description                                     | Supported Methods    | Implemented |
-|------------------------|-------------------------------------------|----------------------------------------------------------|----------------------|-------------|
-| Register Identity      | `/identities/register`                    | Register a new identity with image, permissions and name | POST                 | Yes         |
-| Get Identity Profile   | `/identities/<int:user_id>/profile`       | Retrieve a identity's profile information                | GET                  | Yes         |
-| Update Identity        | `/identities/<int:user_id>/update`        | Update identity details, permissions, or images          | PUT                  | Yes         |
-| Handle Access Request  | `/identities/access-request`              | Process an access request with image and permissions     | POST                 | Yes         |
-| Get Identities by Name | `/identities/<name:user_name>`            | Retrieve identities by name                              | GET                  | Yes         |
-| Identities Deletion    | `/identities/<int:user_id>/delete`        | Delete a identity's profile and associated data          | DELETE               | Yes          |
-| Access Log Retrieval   | `/identities/<int:user_id>/access-logs`   | Retrieve access logs for a specific identity             | GET                  | Yes          |
+| Resource Name          | Resource URL                          | Resource Description                                       | Supported Methods | Implemented |
+|------------------------|---------------------------------------|------------------------------------------------------------|-------------------|-------------|
+| Register Identity      | `/identities`                         | Register a new identity with image, permissions, and name  | POST              | Yes         |
+| Get Identity Profile   | `/identities/<int:user_id>`           | Retrieve an identity's profile information                 | GET               | Yes         |
+| Update Identity        | `/identities/<int:user_id>`           | Update identity details, permissions, or images            | PUT               | Yes         |
+| Handle Access Request  | `/identities/access-request`          | Process an access request with image and permissions       | POST              | Yes         |
+| Get Identities by Name | `/identities/name/<name:user_name>`   | Retrieve identities by name                                | GET               | Yes         |
+| Identity Deletion      | `/identities/<int:user_id>`           | Delete an identity's profile and associated data           | DELETE            | Yes         |
+| Access Log Retrieval   | `/identities/<int:user_id>/access-logs`| Retrieve access logs for a specific identity               | GET               | Yes         |
+| Retrieve Access Requests | `/identities/<int:user_id>/requests` | Retrieve access requests for a specific identity           | GET               | Yes         |
+| Retrieve Permissions   | `/identities/<int:user_id>/permissions`| Retrieve permissions for a specific identity               | GET               | Yes         |
+| Get Access Log         | `/access-log/<int:log_id>`            | Retrieve a specific access log                             | GET               | Yes         |
+| Get Access Logs by Request | `/access-request/<int:access_request_id>`| Retrieve access logs for a specific access request         | GET               | Yes         |
+| Terms of Service       | `/face_pass/tos`                      | Render the terms of service page                           | GET               | Yes         |
+| Link Relations         | `/face_pass/link-relations`           | Render the link relations page                             | GET               | Yes         |
+| Profile Page           | `/face_pass/profile`                  | Render the profile page                                    | GET               | Yes         |
+
 
 
 ---
@@ -258,13 +266,19 @@ Write a short rationale of how URL converters are used, including your thoughts 
 
 :pencil2: **
 
-| API Endpoint                        | Converter       | Property for Converting                                             | Description                                                                                                                                                                                                                                                                                                    | 
-|-------------------------------------|-----------------|---------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `/identities/<name:user_name>`      | `NameConverter` | String format without numbers/special characters, capitalized parts | The `NameConverter` is utilized to ensure that name in URLs are properly formatted and free from unwanted characters, enhancing data consistency and user experience. The complexity and reduced flexibility in name formats are trade-offs to consider.                                                       |
-| `/identities/<int:user_id>/profile` | `int`           | Integer values                                                      | By using the `int` converter, this endpoint guarantees that the user ID is always an integer, simplifying error handling and data processing. However, this approach restricts the parameter to integer values, which may not be suitable for all use cases.                                                   |
-| `/identities/<int:user_id>/update`  | `int`           | Integer values                                                      | Like profile endpoint, using the `int` converter, this endpoint guarantees that the user ID is always an integer.                                                                                                                                                                                              |
-| `/identities/register`              | None            | N/A                                                                 | This endpoint doesn't use a converter as it does't involve dynamic URL segments that require specific data formatting or validation. So this involve manual validation steps within the request processing. This is mainly because of it involves images and anyway we have to proces it as request processing |
-| `/identities/access-request`        | None            | N/A                                                                 | Similar to the register endpoint, `access-request` doesn't require converters due to the nature of its data input, which primarily involves form data and file uploads.                                                                                                                                        |
+| Endpoint                              | Converter       | Property for Converting                                                       | Description                                                                                                                                                                                                                                                                                  |
+|---------------------------------------|-----------------|-------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `/identities`                         | None            | N/A                                                               | This endpoint registers a new user by uploading an image and assigning permissions. The endpoint processes form data and file uploads, necessitating manual validation steps within the request processing.                                                                                   |
+| `/identities/<int:user_id>`           | `int`           | Integer values                                                    | This endpoint retrieves the profile of an existing user by their ID, ensuring the ID is always an integer, simplifying error handling and data processing.                                                                                                                                    |
+| `/identities/<int:user_id>`           | `int`           | Integer values                                                    | This endpoint updates the details of an existing user by their ID, ensuring the ID is always an integer. It processes optional form data and file uploads.                                                                                                                                   |
+| `/identities/<int:user_id>`           | `int`           | Integer values                                                    | This endpoint deletes an existing user by their ID, ensuring the ID is always an integer.                                                                                                                                                                                                    |
+| `/identities/access-request`          | None            | N/A                                                               | This endpoint handles an access request by verifying the user identity and permissions. It primarily involves form data and file uploads, requiring manual validation within the request processing.                                                                                         |
+| `/identities/name/<name:user_name>`   | `NameConverter` | String format without numbers/special characters, capitalized parts | The `NameConverter` ensures that names in URLs are properly formatted and free from unwanted characters, enhancing data consistency and user experience.                                                                                                                                      |
+| `/identities/<int:user_id>/access-logs`| `int`           | Integer values                                                    | This endpoint retrieves access logs for a specific user by their ID, ensuring the ID is always an integer, which simplifies retrieving and processing access logs associated with the user.                                                                                                  |
+| `/identities/<int:user_id>/requests`  | `int`           | Integer values                                                    | This endpoint retrieves access requests for a specific user by their ID, ensuring the ID is always an integer, facilitating the retrieval and processing of access requests for the user.                                                                                                    |
+| `/identities/<int:user_id>/permissions`| `int`           | Integer values                                                    | This endpoint retrieves permissions for a specific user by their ID, ensuring the ID is always an integer, making it easier to manage and validate permissions associated with the user.                                                                                                     |
+| `/access-log/<int:log_id>`            | `int`           | Integer values                                                    | This endpoint retrieves a specific access log by its ID, ensuring the log ID is always an integer, simplifying the retrieval and processing of specific access logs.                                                                                                                         |
+| `/access-request/<int:access_request_id>`| `int`         | Integer values                                                    | This endpoint retrieves access logs for a specific access request by its ID, ensuring the access request ID is always an integer, facilitating the accurate retrieval and processing of specific access requests.                                                                             |
 
 
 ---
@@ -379,9 +393,9 @@ For more extensive systems, integrating with third-party key management services
 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+| implementation of endpoints | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)| 3h | 
+| implementation of face-engine and debugging |Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | 3h | 
+| API testing with postman |Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)| 1h | 
+| caching, URL converter adding and Authentication as extras|Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)| 3h | 
 
 

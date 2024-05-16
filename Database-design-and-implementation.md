@@ -166,8 +166,8 @@ ER Diagram
 ## Resources allocation 
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
+| define database models | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | 1h | 
+| implement related DB service functions for every model| Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)| 3h | 
+| test functions in app.py |Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | 1.5h | 
 |||| 
 |||| 

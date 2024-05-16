@@ -239,8 +239,8 @@ Provide a diagram that shows how the service communicates with other parts in th
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
+| pytests update and test after integration | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | 2h | 
+| DL1,DL2,DL3,DL4 action points implementation and fixes|Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)| 3h | 
+| clean up pylint and generate utility functions outside app |Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi)| 2h | 
 |||| 
 |||| 

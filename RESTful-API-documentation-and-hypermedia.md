@@ -142,7 +142,7 @@ The custom link relations in the API are there because they match the specific t
 |                 | delete          | Permits the deletion of a specific identity.                                   |
 |                 | get-by-id       | Retrieves the details of an identity using its unique ID.                      |
 |                 | get-by-name     | Fetches an identity's details using its name.                                  |
-|                 | register        | Endpoint to register a new identity.                                           |
+|                 | put        | Endpoint to register a new identity.                                           |
 |                 | access-requests | Indicates the access requests initiated by or related to the identity.         |
 | Access-logs     | get             | Used to retrieve all access logs.                                              |
 |                 | log-by          | Refers to access logs that originated from a particular identity.              |
@@ -161,7 +161,8 @@ Connectedness in this API is achieved by using hypermedia controls in the respon
 ## Resources allocation
 |**Task** | **Student**|**Estimated time**|
 |:------: |:----------:|:----------------:|
-|||| 
-|||| 
-|||| 
-|||| 
+|implemention of hypermedia | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | 4h | 
+|prpearing the Swagger documentation and evaluate it with swagger editor| Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | 2h | 
+|implmemtation of MASON and intergrate it with APIs | Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | 2h | 
+|documnetation of link relations and digrams| Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | 3h | 
+|pytests update after hypermedia intergration| Tharindu Muthukuda Walawwe (tharindu.MuthukudaWalawwe@student.oulu.fi) | 4h | 
