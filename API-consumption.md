@@ -59,8 +59,28 @@ You must provide a description of the application. You must clarify which are th
 </details>
 
 ---
-:pencil2: *Write here your application description*
+<h4>Introduction</h4><p>The developed client application is designed to efficiently manage user data and access control within an organization. Built with modern web technologies, the application provides a streamlined interface for users and administrators to perform essential tasks such as user registration, updates, access requests, and viewing access logs and permissions. The goal was to create a secure, user-friendly system that simplifies the management of user data and access permissions using FacePass which uses computer vision to control access permissions.</p><h4>Key Features</h4><ol><li><p><strong>User Registration</strong>:</p><ul><li>Allows users to register by providing their name and selecting their permission level.</li><li>Captures the user's image via webcam for profile creation.</li></ul></li><li><p><strong>User Deletion</strong>:</p><ul><li>Enables administrators to delete users by specifying their user ID.</li><li>Ensures outdated or unauthorized users are removed from the system.</li></ul></li><li><p><strong>User Update</strong>:</p><ul><li>Allows administrators to update user details, including name and permission level.</li><li>Maintains up-to-date user information and permissions.</li></ul></li><li><p><strong>Access Request</strong>:</p><ul><li>Users can request access by providing their user ID and capturing their image.</li><li>Allows users to select the desired permission level for their access request.</li></ul></li><li><p><strong>View Access Logs</strong>:</p><ul><li>Administrators can view access attempt logs for specific users by entering their user ID.</li><li>Detailed logs include access request ID, timestamp, outcome, and associated permissions.</li></ul></li><li><p><strong>View User Permissions</strong>:</p><ul><li>Administrators can view the permission levels assigned to specific users.</li><li>Provides transparency and helps manage user access control.</li></ul></li><li><p><strong>View Access Requests</strong>:</p><ul><li>Administrators can view all access requests made by specific users.</li><li>Facilitates monitoring and managing access requests efficiently.</li></ul></li></ol><h4>Resources and Methods Accessed by the Client</h4><p>The following table summarizes the resources and methods accessed by the client application:</p>
 
+
+Endpoint | HTTP Method | Description
+-- | -- | --
+/identities | POST | Registers a new user by capturing their image and details.
+/identities/<int:user_id> | DELETE | Deletes an existing user by their user ID.
+/identities/<int:user_id> | PUT | Updates details of an existing user.
+/access_request/<int:user_id> | POST | Requests access for a user by capturing their image.
+/identities/<int:user_id>/access-logs | GET | Retrieves access logs for a specific user.
+/identities/<int:user_id>/permissions | GET | Retrieves permission levels assigned to a user.
+/identities/<int:user_id>/requests | GET | Retrieves access requests made by a specific user.
+/access-log/<int:log_id> | GET | Retrieves details of a specific access log.
+/access-request/<int:access_request_id> | GET | Retrieves access logs for a specific access request.
+/identities/<int:user_id> | GET | Retrieves the profile of an existing user by their user ID.
+/identities/name/<name:user_name> | GET | Retrieves users by name.
+/face_pass/tos | GET | Renders the terms of service HTML page.
+/face_pass/link-relations | GET | Renders the link relations HTML page.
+/face_pass/profile | GET | Renders the profile HTML page.
+
+
+<h4>Why We Built This Client</h4><p>The need for this client application arose from the requirement to have a streamlined, secure, and efficient way to manage user data and access control within the organization. Traditional methods of user management were cumbersome and prone to errors, often lacking the necessary security measures. This application addresses these issues by providing:</p><ul><li><strong>Improved Security</strong>: With secure API endpoints and data validation, the application ensures only authorized users can perform sensitive operations.</li><li><strong>Enhanced Usability</strong>: The user-friendly interface makes it easy for users and administrators to perform tasks efficiently.</li><li><strong>Comprehensive Management</strong>: From registration to deletion and access requests, the application covers all aspects of user management.</li><li><strong>Transparency</strong>: Detailed logs and permission views ensure that administrators have full visibility over user actions and permissions.</li></ul><h4>Conclusion</h4><p>The developed client application is a powerful tool for managing user data and access control. Its secure, intuitive interface and comprehensive features make it an essential solution for any organization looking to streamline their user management processes. The application not only simplifies administrative tasks but also enhances security and compliance within the organization.</p>
 ---
 
 ### Functional requirements
