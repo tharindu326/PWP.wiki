@@ -99,8 +99,27 @@ Provide a use case diagram of your application. For each case, specify which is 
 
 ---
 
+![Untitled Diagram](https://github.com/tharindu326/PWP/assets/25040817/0daa2db2-87c8-4f2a-9384-fd808052010e)
 
-:pencil2: *Draw your diagram here including a discussion of use cases*
+<p>Here's a detailed table summarizing each use case and the corresponding API resources:</p>
+
+Use Case | Description | API Resource
+-- | -- | --
+Register User | Allows users to register by providing their name, selecting their permission level, and capturing their image via webcam. | POST /identities
+Delete User | Enables administrators to delete users by specifying their user ID. | DELETE /identities/<int:user_id>
+Update User | Allows administrators to update user details, including name, permission level, and image. | PUT /identities/<int:user_id>
+Request Access | Users can request access by providing their user ID, capturing their image, and selecting the desired permission level. | POST /access_request
+View Access Logs | Administrators can view access attempt logs for specific users by entering their user ID. Detailed logs include access request ID, timestamp, outcome, and associated permissions. | GET /identities/<int:user_id>/access-logs
+View User Permissions | Administrators can view the permission levels assigned to specific users. | GET /identities/<int:user_id>/permissions
+View Access Requests | Administrators can view all access requests made by specific users. | GET /identities/<int:user_id>/requests
+Retrieve User Profile | Administrators can retrieve user profiles by user ID. | GET /identities/<int:user_id>
+Retrieve Users by Name | Administrators can retrieve users by name. | GET /identities/name/<name:user_name>
+Read Terms of Service | The user can view the terms of service HTML page. | GET /face_pass/tos
+Link Relations | The user can view the link relations HTML page. | GET /face_pass/link-relations
+Read FacePass Profile Page | The user can view the profile HTML page. | GET /face_pass/profile
+
+<p></p>
+
 
 ---
 
@@ -118,10 +137,11 @@ Draw a diagram of the client layout. Students can use any software they want to 
 </bloquote>
 
 </details>
-
 ---
 
-:pencil2: *Add your diagrams here*
+![untitled_page](https://github.com/tharindu326/PWP/assets/25040817/873620aa-d1b0-4094-a235-8e3459bc9c9b)
+
+![untitled_page](https://github.com/tharindu326/PWP/assets/25040817/1a2d7810-4bab-4ed5-98c8-855c55b331cc)
 
 ---
 
@@ -133,7 +153,8 @@ Draw a diagram of the client layout. Students can use any software they want to 
 </summary>
 
 <bloquote>
-Draw the screen workflow of your client (which are the possible screens that you can access from one specific screen?)
+It is a single page web application client. All screens can be accessed from any page.
+![workflow_final](https://github.com/tharindu326/PWP/assets/25040817/8cff827b-2cbe-45bc-85b7-9eb234c2114f)
 
 </bloquote>
 
@@ -173,9 +194,12 @@ Draw the screen workflow of your client (which are the possible screens that you
 </details>
 
 ---
-
-:pencil2: *Implement your client and include a few screenshots of the final version of the client to show that meets the requirements*
-
+![Screenshot 2024-05-17 at 9 20 26 AM](https://github.com/tharindu326/PWP/assets/25040817/1b997dc4-81bf-4738-913d-7a31056fe08b)
+![Screenshot 2024-05-17 at 9 20 19 AM](https://github.com/tharindu326/PWP/assets/25040817/5954efa4-3001-4cbd-b9e1-34f8b0a722da)
+![Screenshot 2024-05-17 at 9 20 11 AM](https://github.com/tharindu326/PWP/assets/25040817/79c84512-8c05-4333-a326-18130f6e3c0d)
+![Screenshot 2024-05-17 at 9 19 58 AM](https://github.com/tharindu326/PWP/assets/25040817/12c08f37-8bf1-489a-8fcf-0332db54edc7)
+![Screenshot 2024-05-17 at 9 19 43 AM](https://github.com/tharindu326/PWP/assets/25040817/fd17bf91-45c7-4ca0-ab01-7a3871d8613b)
+![Screenshot 2024-05-17 at 9 18 58 AM](https://github.com/tharindu326/PWP/assets/25040817/4ed729f7-e2ad-485b-a5d8-0e0f02d7c9e5)
 ---
 
 
